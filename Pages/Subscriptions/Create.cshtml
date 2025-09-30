@@ -1,0 +1,14 @@
+@page "{feedId:int}"
+@model NewsFeed.Pages.Subscriptions.CreateModel
+@{
+    ViewData["Title"] = "Subscribe to Feed";
+}
+
+<h1>Subscribe to Feed</h1>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Subscription.FeedId" value="@Model.FeedId" />
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+    <a asp-page="/Feeds/Details" asp-route-id="@Model.FeedId" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,45 @@
+@page
+@model NewsFeed.Pages.Feeds.IndexModel
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<IdentityUser> UserManager
+@{
+    ViewData["Title"] = "Feeds";
+    var currentUserId = UserManager.GetUserId(User);
+}
+
+<h1>Feeds</h1>
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New Feed</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Subscribers</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var feed in Model.Feeds)
+    {
+        <tr>
+            <td>@feed.Title</td>
+            <td>@feed.Description</td>
+            <td>@feed.Subscriptions.Count</td>
+            <td>
+                <a asp-page="Details" asp-route-id="@feed.Id">Details</a>
+                <span> | </span>
+                <a asp-page="Details" asp-route-id="@feed.Id" class="btn btn-link btn-sm">View Articles</a>
+                @if (feed.UserId == currentUserId)
+                {
+                    <span> | </span>
+                    <a asp-page="Edit" asp-route-id="@feed.Id">Edit</a>
+                    <span> | </span>
+                    <a asp-page="Delete" asp-route-id="@feed.Id">Delete</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

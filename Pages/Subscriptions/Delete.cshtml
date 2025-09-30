@@ -1,0 +1,15 @@
+@page "{id:int}"
+@model NewsFeed.Pages.Subscriptions.DeleteModel
+@{
+    ViewData["Title"] = "Unsubscribe";
+}
+
+<h1>Unsubscribe from Feed</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<h3>Are you sure you want to unsubscribe?</h3>
+<form method="post">
+    <input type="hidden" asp-for="Subscription.Id" />
+    <button type="submit" class="btn btn-danger">Unsubscribe</button>
+    <a asp-page="/Feeds/Details" asp-route-id="@(Model.Subscription?.FeedId)" class="btn btn-secondary">Cancel</a>
+</form>

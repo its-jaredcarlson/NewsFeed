@@ -1,0 +1,37 @@
+@page
+@model NewsFeed.Pages.Subscriptions.MySubscriptionsModel
+@{
+    ViewData["Title"] = "My Subscriptions";
+}
+
+<h1>My Subscriptions</h1>
+
+@if (Model.Subscriptions.Count == 0)
+{
+    <div class="alert alert-info">You are not subscribed to any feeds.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Feed Title</th>
+                <th>Description</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var sub in Model.Subscriptions)
+        {
+            <tr>
+                <td>@sub.Feed?.Title</td>
+                <td>@sub.Feed?.Description</td>
+                <td>
+                    <a asp-page="/Feeds/Details" asp-route-id="@sub.FeedId" class="btn btn-info">View Feed</a>
+                    <a asp-page="/Subscriptions/Delete" asp-route-id="@sub.Id" class="btn btn-warning">Unsubscribe</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

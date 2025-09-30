@@ -1,0 +1,40 @@
+@page
+@model NewsFeed.Pages.Feeds.MyFeedsModel
+@{
+    ViewData["Title"] = "My Feeds";
+}
+
+<h1>My Feeds</h1>
+
+@if (Model.Feeds.Count == 0)
+{
+    <div class="alert alert-info">You have not created any feeds.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Subscribers</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var feed in Model.Feeds)
+        {
+            <tr>
+                <td>@feed.Title</td>
+                <td>@feed.Description</td>
+                <td>@feed.Subscriptions.Count</td>
+                <td>
+                    <a asp-page="/Feeds/Details" asp-route-id="@feed.Id" class="btn btn-info">View</a>
+                    <a asp-page="/Feeds/Edit" asp-route-id="@feed.Id" class="btn btn-primary">Edit</a>
+                    <a asp-page="/Feeds/Delete" asp-route-id="@feed.Id" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
